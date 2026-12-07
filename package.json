@@ -4,7 +4,7 @@
   "private": true,
   "description": "Browser-first network stream player for Render Static Sites",
   "scripts": {
-    "build": "node scripts/build.js"
+    "build": "node build.js"
   },
   "dependencies": {
     "hls.js": "^1.6.15",
