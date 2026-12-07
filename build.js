@@ -1,16 +1,52 @@
+
 const fs = require("fs");
 const path = require("path");
-const root = path.resolve(__dirname, "..");
+
+const root = __dirname;
 const out = path.join(root, "dist");
+
+// Remove old build
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, "vendor"), { recursive: true });
-fs.cpSync(path.join(root, "public"), out, { recursive: true });
-const copies = [
-  [path.join(root, "node_modules/shaka-player/dist/shaka-player.compiled.js"), path.join(out, "vendor/shaka-player.compiled.js")],
-  [path.join(root, "node_modules/hls.js/dist/hls.min.js"), path.join(out, "vendor/hls.min.js")]
+
+// Copy main website files
+const websiteFiles = [
+  "index.html",
+  "app.js",
+  "style.css"
 ];
-for (const [src, dest] of copies) {
-  if (!fs.existsSync(src)) throw new Error("Required player library file not found: " + src);
+
+for (const file of websiteFiles) {
+  const source = path.join(root, file);
+
+  if (!fs.existsSync(source)) {
+    throw new Error(`Missing required file: ${file}`);
+  }
+
+  fs.copyFileSync(source, path.join(out, file));
+}
+
+// Copy Shaka Player and HLS.js
+const libraries = [
+  [
+    "node_modules/shaka-player/dist/shaka-player.compiled.js",
+    "vendor/shaka-player.compiled.js"
+  ],
+  [
+    "node_modules/hls.js/dist/hls.min.js",
+    "vendor/hls.min.js"
+  ]
+];
+
+for (const [source, destination] of libraries) {
+  const src = path.join(root, source);
+  const dest = path.join(out, destination);
+
+  if (!fs.existsSync(src)) {
+    throw new Error(`Missing library: ${source}`);
+  }
+
   fs.copyFileSync(src, dest);
 }
-console.log("Built StreamDeck into dist/ with local Shaka Player and HLS.js assets.");
+
+console.log("StreamDeck build completed successfully!");
