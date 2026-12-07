@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>StreamDeck — Browser Stream Player</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/vendor/shaka-player.compiled.js"></script>
+<script defer src="/vendor/hls.min.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/">STREAM<span>DECK</span></a><span class="header-note">BROWSER-FIRST NETWORK PLAYER</span><span class="pill" id="engineStatus">Checking engines…</span></header>
+<main>
+<section class="maincol">
+  <div class="player-card">
+    <div class="screen">
+      <video id="video" controls playsinline preload="metadata"></video>
+      <div id="placeholder" class="placeholder"><div class="playmark">▶</div><h2>Ready for your stream</h2><p>Open an authorized HLS, DASH or browser-supported media URL.</p></div>
+    </div>
+    <div class="toolbar">
+      <button id="playBtn" class="primary">▶ Play URL</button><button id="stopBtn">■ Stop</button>
+      <button id="pipBtn">▣ PiP</button><button id="fullscreenBtn">⛶ Fullscreen</button>
+      <label>Speed <select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>1.75</option><option>2</option></select></label>
+    </div>
+    <div id="status" class="status" role="status">Ready. Browser format, codec, CORS and DRM support determine playback.</div>
+  </div>
+
+  <div class="panel">
+    <h3>Stream source</h3>
+    <div class="urlrow"><input id="streamUrl" type="url" placeholder="https://example.com/stream.m3u8 or /manifest.mpd" autocomplete="url"><button id="loadBtn" class="primary">Load stream</button></div>
+    <div class="grid2">
+      <label>Playback engine<select id="engine"><option value="auto">Auto (recommended)</option><option value="shaka">Shaka Player</option><option value="hls">HLS.js</option><option value="native">Native HTML5</option></select></label>
+      <label>Quality<select id="quality"><option value="auto">Auto</option></select></label>
+    </div>
+    <details><summary>Advanced request headers</summary>
+      <p class="hint">One header per line: <code>X-Api-Key: value</code>. Browsers forbid setting headers such as User-Agent, Referer, Origin and Cookie. The media server must also allow cross-origin access (CORS).</p>
+      <textarea id="headers" rows="3" placeholder="Authorization: Bearer YOUR_TOKEN&#10;X-Custom-Header: value"></textarea>
+      <label class="check"><input type="checkbox" id="credentials"> Include browser credentials when server CORS permits it</label>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h3>DRM configuration <span class="smalltag">authorized license services only</span></h3>
+    <div class="grid2">
+      <label>DRM system<select id="drmSystem"><option value="none">None</option><option value="clearkey">ClearKey (provided key pair)</option><option value="widevine">Widevine</option><option value="playready">PlayReady</option></select></label>
+      <label>License server URL<input id="licenseUrl" type="url" placeholder="https://license-provider.example/license"></label>
+    </div>
+    <div id="clearFields" class="grid2 hidden">
+      <label>Key ID (KID, hex)<input id="kid" placeholder="32 hex characters"></label>
+      <label>Content key (hex)<input id="clearkey" placeholder="32 hex characters"></label>
+    </div>
+    <p class="hint">ClearKey accepts a legitimate KID/key pair supplied by the content owner. Widevine/PlayReady require a valid license server and browser/device support. This player does not decrypt, extract or bypass DRM.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Subtitles</h3>
+    <div class="urlrow"><input id="subtitleUrl" type="url" placeholder="Optional WebVTT .vtt URL"><button id="addSubtitle">Add VTT</button></div>
+    <p class="hint">External WebVTT subtitles are supported where browser and CORS rules permit.</p>
+  </div>
+</section>
+
+<aside class="sidecol">
+  <div class="panel"><div class="panelhead"><h3>Playlist</h3><button id="saveBtn">＋ Save</button></div><input id="streamName" placeholder="Name for current stream"><div id="playlist" class="items"><p class="muted">No saved streams yet.</p></div></div>
+  <div class="panel"><div class="panelhead"><h3>Recent</h3><button id="clearHistory">Clear</button></div><div id="history" class="items"><p class="muted">No recent streams.</p></div></div>
+  <div class="panel">
+    <h3>Browser compatibility</h3>
+    <div class="compat"><span>Shaka Player</span><b id="shakaState">Checking</b></div>
+    <div class="compat"><span>HLS.js / MSE</span><b id="hlsState">Checking</b></div>
+    <div class="compat"><span>Native HLS</span><b id="nativeState">Checking</b></div>
+    <div class="compat"><span>WebCodecs</span><b id="codecState">Checking</b></div>
+    <p class="hint">WebCodecs is reported only as browser capability; it is not a universal drop-in decoder for arbitrary stream URLs.</p>
+  </div>
+  <div class="panel"><h3>Format notes</h3>
+    <p class="hint"><b>Supported path:</b> HLS (.m3u8), MPEG-DASH (.mpd), MP4/WebM and browser-native codecs.</p>
+    <p class="hint"><b>Not directly playable in browsers:</b> RTSP, RTMP and SmoothStreaming are not guaranteed. They need a compatible upstream gateway/conversion to HLS, DASH or WebRTC. Render static hosting cannot run FFmpeg or MediaMTX.</p>
+    <p class="hint"><b>Native-only APK components:</b> FFmpeg JNI, RTSP/RTMP native extensions and Android Media3 decoders cannot be copied into a browser page.</p>
+  </div>
+</aside>
+</main>
+<footer>Use only streams you own or are authorized to access. No stream proxy, DRM bypass, key extraction or access-control circumvention is provided.</footer>
+</body></html>

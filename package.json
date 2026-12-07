@@ -1,0 +1,13 @@
+{
+  "name": "streamdeck-free-browser",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Browser-first network stream player for Render Static Sites",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "hls.js": "^1.6.15",
+    "shaka-player": "^4.16.12"
+  }
+}
